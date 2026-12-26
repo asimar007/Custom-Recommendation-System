@@ -6,7 +6,7 @@ import { Id } from "../../../../../convex/_generated/dataModel";
 import Image from "next/image";
 import VideoCard from "../../_components/video-card";
 import { PlayIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 interface Video {
   title: string;
   description: string;
@@ -15,9 +15,10 @@ interface Video {
 import BounceLoader from "react-spinners/BounceLoader";
 import { Header } from "../../_components/Header"; // Updated import
 
-const Page = ({ params }: { params: { id: string } }) => {
+const Page = ({ params }: { params: Promise<{ id: string }> }) => {
+  const { id } = use(params);
   const video = useQuery(api.video.getVideo, {
-    id: params.id as Id<"videos">,
+    id: id as Id<"videos">,
   });
 
   const [videos, setVideos] = useState<Video[]>([]);

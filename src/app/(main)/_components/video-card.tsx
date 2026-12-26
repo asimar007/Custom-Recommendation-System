@@ -16,7 +16,7 @@ export default function VideoCard({
     <Card className="w-full max-w-md flex bg-slate-800 items-start gap-4 p-4 border-2 border-muted-foreground/30">
       <Link
         href="#"
-        className="flex-shrink-0 relative block w-[120px] h-[90px] rounded-md overflow-hidden"
+        className="shrink-0 relative block w-[120px] h-[90px] rounded-md overflow-hidden"
         prefetch={false}
       >
         <Image

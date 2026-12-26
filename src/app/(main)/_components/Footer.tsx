@@ -4,7 +4,7 @@ import { FaXTwitter } from "react-icons/fa6";
 
 export const Footer = () => {
   return (
-    <footer className="border-t border-gray-800 bg-black/20 backdrop-blur-sm">
+    <footer className="border-t border-gray-800 bg-black/20 backdrop-blur-xs">
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="flex flex-col items-center justify-center space-y-4">
           <div className="flex items-center space-x-8">

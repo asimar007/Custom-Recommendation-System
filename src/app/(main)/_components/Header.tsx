@@ -60,7 +60,7 @@ export const Header = ({
                   placeholder="Search videos..."
                   value={search}
                   onChange={(e) => onSearchChange(e.target.value)}
-                  className="w-full bg-gray-800 border-gray-700 rounded-l-full py-2 pl-6 pr-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full bg-gray-800 border-gray-700 rounded-l-full py-2 pl-6 pr-4 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <Button

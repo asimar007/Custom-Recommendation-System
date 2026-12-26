@@ -78,7 +78,7 @@ Once launched, the recommendation system can be customized for various content t
 
 ### Prerequisites
 
-- Node.js v18+ and npm
+- [Bun](https://bun.sh) (Node.js v20.9+ also required by Next.js 16)
 - Basic understanding of TypeScript and Next.js
 
 ### Installation
@@ -90,7 +90,7 @@ Once launched, the recommendation system can be customized for various content t
    ```
 #### 2. Install Dependencies
 ```
-npm install
+bun install
 ```
 #### 3. Set Up API Keys
 
@@ -104,10 +104,10 @@ NEXT_PUBLIC_VOYAGEAI_API_KEY="" // Your VOYAGEAI API Key
 ```
 #### 4. Run the Convex
 ```
-npx convex dev
+bunx convex dev
 ```
 #### 5. Run the Development Server
 Start the server to launch the project locally:
 ```
-npm run dev
+bun run dev
 ```
