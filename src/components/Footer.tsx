@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { FaGithub, FaLinkedin, FaUser } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
@@ -7,36 +6,10 @@ export const Footer = () => {
     <footer className="border-t border-gray-800 bg-black/20 backdrop-blur-xs">
       <div className="max-w-7xl mx-auto px-6 py-8">
         <div className="flex flex-col items-center justify-center space-y-4">
-          <div className="flex items-center space-x-8">
-            <Link
-              href="/privacy-policy"
-              className="text-sm text-gray-400 hover:text-white transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="text-sm text-gray-400 hover:text-white transition-colors"
-            >
-              Terms of Service
-            </Link>
-            <Link
-              href="/about"
-              className="text-sm text-gray-400 hover:text-white transition-colors"
-            >
-              About Us
-            </Link>
-            <Link
-              href="/contact"
-              className="text-sm text-gray-400 hover:text-white transition-colors"
-            >
-              Contact
-            </Link>
-          </div>
-
-          <div className="flex items-center space-x-6 mt-4">
+          <div className="flex items-center space-x-6">
             <a
               href="https://github.com/asimar007/Custom-Recommendation-System"
+              aria-label="GitHub repository"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -45,6 +18,7 @@ export const Footer = () => {
             </a>
             <a
               href="https://www.linkedin.com/in/asimar007/"
+              aria-label="LinkedIn"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -53,6 +27,7 @@ export const Footer = () => {
             </a>
             <a
               href="https://x.com/asim_ar007"
+              aria-label="X (Twitter)"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -61,6 +36,7 @@ export const Footer = () => {
             </a>
             <a
               href="https://asimsk.online/"
+              aria-label="Personal website"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-colors"

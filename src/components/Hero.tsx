@@ -1,16 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-
-interface Video {
-  _id: string;
-  title: string;
-  description: string;
-  thumbnail: string;
-}
+import type { VideoSummary } from "../../convex/video";
 
 interface HeroProps {
-  videos: Video[];
-  searchResults: Video[];
+  videos: VideoSummary[];
+  searchResults: VideoSummary[];
   isSearching: boolean;
   isLoading: boolean;
   searchQuery: string;

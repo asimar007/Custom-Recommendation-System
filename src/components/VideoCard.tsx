@@ -39,7 +39,7 @@ export default function VideoCard({
   );
 }
 
-function PlayIcon(props: React.SVGProps<SVGSVGElement>) {
+export function PlayIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}

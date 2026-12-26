@@ -2,27 +2,18 @@
 
 import { useAction, useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
-import { Id } from "../../../../convex/_generated/dataModel";
+import type { VideoSummary } from "../../../../convex/video";
 import Image from "next/image";
-import VideoCard from "@/components/VideoCard";
-import { PlayIcon } from "lucide-react";
+import VideoCard, { PlayIcon } from "@/components/VideoCard";
 import { use, useEffect, useState } from "react";
-interface Video {
-  _id: string;
-  title: string;
-  description: string;
-  thumbnail: string;
-}
 import BounceLoader from "react-spinners/BounceLoader";
 import { Header } from "@/components/Header";
 
 const Page = ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = use(params);
-  const video = useQuery(api.video.getVideo, {
-    id: id as Id<"videos">,
-  });
+  const video = useQuery(api.video.getVideo, { id });
 
-  const [videos, setVideos] = useState<Video[]>([]);
+  const [videos, setVideos] = useState<VideoSummary[]>([]);
   const [expanded, setExpanded] = useState(false);
   const [search, setSearch] = useState("");
   // Remove unused state since searchResults is not being used anywhere
@@ -109,16 +100,20 @@ const Page = ({ params }: { params: Promise<{ id: string }> }) => {
           <div className="mt-4">
             <h1 className="text-3xl font-bold">{video.title}</h1>
             <p className="text-sm text-muted-foreground mt-1">
-              {expanded
+              {expanded || video.description.length <= 100
                 ? video.description
-                : `${video.description.slice(0, 100)}...`}{" "}
-              {/* description */}
-              <button
-                className="text-blue-500 ml-1"
-                onClick={() => setExpanded(!expanded)}
-              >
-                {expanded ? "Show Less" : "Read More"}
-              </button>
+                : `${video.description.slice(0, 100)}...`}
+              {video.description.length > 100 && (
+                <>
+                  {" "}
+                  <button
+                    className="text-blue-500 ml-1"
+                    onClick={() => setExpanded(!expanded)}
+                  >
+                    {expanded ? "Show Less" : "Read More"}
+                  </button>
+                </>
+              )}
             </p>
           </div>
         </div>

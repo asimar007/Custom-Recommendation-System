@@ -7,18 +7,12 @@ import { useState } from "react";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
-
-interface Video {
-  _id: string;
-  title: string;
-  description: string;
-  thumbnail: string;
-}
+import type { VideoSummary } from "../../convex/video";
 
 const Page = () => {
   const videos = useQuery(api.video.allVideos);
   const [search, setSearch] = useState("");
-  const [searchResults, setSearchResults] = useState<Video[]>([]);
+  const [searchResults, setSearchResults] = useState<VideoSummary[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 

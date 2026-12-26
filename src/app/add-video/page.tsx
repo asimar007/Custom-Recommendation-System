@@ -23,12 +23,17 @@ const AddVideoPage = () => {
     secret: "",
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setVideo({ ...video, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    // Blocks a second click while the first upload is still running.
+    if (isSubmitting) return;
+    setIsSubmitting(true);
     try {
       await addVideo(video);
       toast.success("Video added successfully!", {
@@ -64,6 +69,8 @@ const AddVideoPage = () => {
           },
         }
       );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -115,14 +122,7 @@ const AddVideoPage = () => {
   return (
     <div className="min-h-screen bg-linear-to-b from-gray-900 to-gray-800 text-white">
       <Toaster />
-      <Header
-        search=""
-        isSearching={false}
-        isLoading={false}
-        onSearchChange={() => {}}
-        onSearch={() => {}}
-        onClear={() => {}}
-      />
+      <Header />
       <div className="pt-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -171,11 +171,11 @@ const AddVideoPage = () => {
               >
                 <Button
                   type="submit"
-                  disabled={!addVideo}
+                  disabled={isSubmitting}
                   className="w-full bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-lg font-semibold transition-all duration-300 transform hover:scale-[1.02] hover:shadow-lg flex items-center justify-center space-x-2 disabled:opacity-50 disabled:hover:scale-100"
                 >
                   <FaUpload className="mr-2" />
-                  <span>Upload Video</span>
+                  <span>{isSubmitting ? "Uploading..." : "Upload Video"}</span>
                 </Button>
               </motion.div>
             </form>

@@ -10,16 +10,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@langchain/community": "1.1.29",
     "@langchain/core": "^1.5.7",
-    "@radix-ui/react-slot": "^1.5.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "convex": "^1.52.0",
-    "lucide-react": "^1.96.0",
     "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "^19.3.1",
@@ -30,14 +29,17 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "convex-test": "^0.0.76",
     "eslint": "^10.17.0",
     "eslint-config-next": "16.5.3",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0"
+    "typescript": "~6.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -8,6 +8,7 @@
  * @module
  */
 
+import type * as lib_embedd from "../lib/embedd.js";
 import type * as video from "../video.js";
 
 import type {
@@ -17,6 +18,7 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  "lib/embedd": typeof lib_embedd;
   video: typeof video;
 }>;
 

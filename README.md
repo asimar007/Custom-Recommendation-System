@@ -98,9 +98,16 @@ bun install
 
 1.  Go to [Voyage AI's website](https://voyageai.com/) and sign up or log in.
 2.  In the dashboard, create an API key for your project.
-3.  Copy the API key and add it to your `.env` file:
+3.  Set it in your Convex deployment (Convex functions do not read `.env.local`):
 ```
-NEXT_PUBLIC_VOYAGEAI_API_KEY="" // Your VOYAGEAI API Key
+bunx convex env set VOYAGEAI_API_KEY <your-voyage-api-key>
+```
+
+- **Upload Key**
+
+Uploads on `/add-video` require a secret key. Pick a long random value, set it in Convex, and type it into the "Upload Key" field when you add a video:
+```
+bunx convex env set ADD_VIDEO_SECRET "$(openssl rand -hex 24)"
 ```
 #### 4. Run the Convex
 ```

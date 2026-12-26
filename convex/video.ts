@@ -5,10 +5,19 @@ import {
   internalQuery,
   query,
 } from "./_generated/server";
-import { embedd } from "../src/lib/embedd";
+import { embedd } from "./lib/embedd";
 import { internal } from "./_generated/api";
 import { Doc } from "./_generated/dataModel";
 import { IMAGE_HOSTS } from "../src/lib/imageHosts.mjs";
+
+// What the client gets: a video without its embedding (1,024 numbers only search needs).
+export type VideoSummary = Omit<Doc<"videos">, "embeddings">;
+
+function withoutEmbeddings(video: Doc<"videos">): VideoSummary {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { embeddings, ...rest } = video;
+  return rest;
+}
 
 // Throws a ConvexError (message reaches the client) unless value is an https URL.
 function checkHttpsUrl(value: string, field: string): URL {
@@ -28,10 +37,10 @@ function checkHttpsUrl(value: string, field: string): URL {
 export const fetchVideosData = internalQuery({
   args: { ids: v.array(v.id("videos")) },
   handler: async (ctx, args) => {
-    const results = [];
+    const results: VideoSummary[] = [];
     for (const id of args.ids) {
       const video = await ctx.db.get("videos", id);
-      if (video) results.push(video);
+      if (video) results.push(withoutEmbeddings(video));
     }
     return results;
   },
@@ -50,7 +59,7 @@ export const similarVideos = action({
 
     const videoIds = result.map((r) => r._id);
 
-    const videos: Array<Doc<"videos">> = await ctx.runQuery(
+    const videos: VideoSummary[] = await ctx.runQuery(
       internal.video.fetchVideosData,
       { ids: videoIds }
     );
@@ -148,15 +157,18 @@ export const allVideos = query({
   handler: async (ctx) => {
     // shortcut: returns the first 500 videos, switch to .paginate() when the library grows past that
     const videos = await ctx.db.query("videos").take(500);
-    return videos;
+    return videos.map(withoutEmbeddings);
   },
 });
 
 // 6. Fetch a single video by ID
 export const getVideo = query({
-  args: { id: v.id("videos") },
+  // Plain string, not v.id(): a bad id from the URL returns null instead of throwing.
+  args: { id: v.string() },
   handler: async (ctx, args) => {
-    if (!args.id) return null;
-    return await ctx.db.get("videos", args.id);
+    const id = ctx.db.normalizeId("videos", args.id);
+    if (!id) return null;
+    const video = await ctx.db.get("videos", id);
+    return video && withoutEmbeddings(video);
   },
 });
