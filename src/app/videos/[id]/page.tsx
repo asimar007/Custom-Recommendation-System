@@ -19,16 +19,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function VideoPage({ params }: { params: Params }) {
   const { id } = await params;
-  const [preloaded, categories] = await Promise.all([
-    preloadQuery(api.video.getVideo, { id }),
-    fetchQuery(api.video.listCategories, {}),
-  ]);
+  const preloaded = await preloadQuery(api.video.getVideo, { id });
   // Bad or deleted id: real 404 status and the styled not-found page.
   if (!preloadedQueryResult(preloaded)) notFound();
 
   return (
     <>
-      <Masthead categories={categories} />
+      <Masthead />
       <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 grid gap-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <VideoArticle preloaded={preloaded} />
         <aside aria-labelledby="related-heading">

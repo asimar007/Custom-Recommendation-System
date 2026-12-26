@@ -4,14 +4,13 @@ import { FiSearch } from "react-icons/fi";
 import { CategoryBar } from "@/components/CategoryBar";
 
 interface MastheadProps {
-  categories: string[];
   query?: string;
   category?: string;
 }
 
 // Search is a GET form to "/": the query lives in the URL (?q=…), so results are
 // shareable and Back works. next/form navigates client-side once JS has loaded.
-export const Masthead = ({ categories, query, category }: MastheadProps) => (
+export const Masthead = ({ query, category }: MastheadProps) => (
   <header className="mx-auto max-w-6xl px-5 sm:px-8 pt-8">
     <div className="flex items-start justify-between gap-6">
       <div>
@@ -48,6 +47,6 @@ export const Masthead = ({ categories, query, category }: MastheadProps) => (
       </button>
     </Form>
 
-    <CategoryBar categories={categories} active={category} query={query} />
+    <CategoryBar active={category} query={query} />
   </header>
 );

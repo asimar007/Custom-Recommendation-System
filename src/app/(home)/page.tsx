@@ -28,11 +28,10 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
   const params = await searchParams;
   const query = param(params.q);
   const category = param(params.category);
-  const categories = await fetchQuery(api.video.listCategories, {});
 
   return (
     <>
-      <Masthead categories={categories} query={query} category={category} />
+      <Masthead query={query} category={category} />
       <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8 pt-10">
         {query ? (
           <SearchResults query={query} category={category} />

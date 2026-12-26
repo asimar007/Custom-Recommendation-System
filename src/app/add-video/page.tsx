@@ -10,7 +10,7 @@ export default async function AddVideoPage() {
   const categories = await fetchQuery(api.video.listCategories, {});
   return (
     <>
-      <Masthead categories={categories} />
+      <Masthead />
       <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8 pt-10">
         <div className="max-w-2xl">
           <p className="kicker text-accent">Submissions</p>
