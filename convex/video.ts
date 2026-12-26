@@ -115,7 +115,8 @@ export const addVideo = action({
 export const allVideos = query({
   args: {},
   handler: async (ctx) => {
-    const videos = await ctx.db.query("videos").collect();
+    // shortcut: returns the first 500 videos, switch to .paginate() when the library grows past that
+    const videos = await ctx.db.query("videos").take(500);
     return videos;
   },
 });
