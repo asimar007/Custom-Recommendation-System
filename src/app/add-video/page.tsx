@@ -2,10 +2,11 @@
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useAction } from "convex/react";
+import { ConvexError } from "convex/values";
 import React, { useState } from "react";
 import { api } from "../../../convex/_generated/api";
 import { Header } from "@/components/Header";
-import { FaYoutube, FaImage, FaListAlt, FaUpload } from "react-icons/fa";
+import { FaYoutube, FaImage, FaListAlt, FaUpload, FaKey } from "react-icons/fa";
 import { motion } from "motion/react";
 import { toast, Toaster } from "react-hot-toast";
 import { useRouter } from "next/navigation";
@@ -19,6 +20,7 @@ const AddVideoPage = () => {
     description: "",
     thumbnail: "",
     category: "",
+    secret: "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -43,6 +45,7 @@ const AddVideoPage = () => {
         description: "",
         thumbnail: "",
         category: "",
+        secret: video.secret, // keep the key for the next upload
       });
       // Redirect to home page after 1 second
       setTimeout(() => {
@@ -50,14 +53,17 @@ const AddVideoPage = () => {
       }, 1000);
     } catch (err) {
       console.error("Error adding video:", err);
-      toast.error("Failed to upload video", {
-        duration: 3000,
-        position: "top-center",
-        style: {
-          background: "#EF4444",
-          color: "#fff",
-        },
-      });
+      toast.error(
+        err instanceof ConvexError ? String(err.data) : "Failed to upload video",
+        {
+          duration: 3000,
+          position: "top-center",
+          style: {
+            background: "#EF4444",
+            color: "#fff",
+          },
+        }
+      );
     }
   };
 
@@ -88,7 +94,7 @@ const AddVideoPage = () => {
       name: "thumbnail",
       label: "Thumbnail URL",
       type: "url",
-      placeholder: "Enter the thumbnail image URL",
+      placeholder: "Thumbnail image URL (GitHub or YouTube)",
     },
     {
       icon: FaListAlt,
@@ -96,6 +102,13 @@ const AddVideoPage = () => {
       label: "Category",
       type: "text",
       placeholder: "Add a category (e.g., Music, Gaming, Education)",
+    },
+    {
+      icon: FaKey,
+      name: "secret",
+      label: "Upload Key",
+      type: "password",
+      placeholder: "Key from ADD_VIDEO_SECRET",
     },
   ];
 

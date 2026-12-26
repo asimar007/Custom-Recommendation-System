@@ -1,4 +1,4 @@
-import { v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 import {
   action,
   internalMutation,
@@ -8,6 +8,21 @@ import {
 import { embedd } from "../src/lib/embedd";
 import { internal } from "./_generated/api";
 import { Doc } from "./_generated/dataModel";
+import { IMAGE_HOSTS } from "../src/lib/imageHosts.mjs";
+
+// Throws a ConvexError (message reaches the client) unless value is an https URL.
+function checkHttpsUrl(value: string, field: string): URL {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new ConvexError(`${field} is not a valid URL`);
+  }
+  if (url.protocol !== "https:") {
+    throw new ConvexError(`${field} must start with https://`);
+  }
+  return url;
+}
 
 // 1. Fetch multiple videos by IDs
 export const fetchVideosData = internalQuery({
@@ -30,7 +45,7 @@ export const similarVideos = action({
 
     const result = await ctx.vectorSearch("videos", "by_search", {
       vector: embeddings,
-      limit: 2,
+      limit: 6,
     });
 
     const videoIds = result.map((r) => r._id);
@@ -85,8 +100,16 @@ export const addVideo = action({
     description: v.string(),
     thumbnail: v.string(),
     category: v.string(),
+    secret: v.string(),
   },
   handler: async (ctx, args) => {
+    // Checked first, so a wrong key never costs a Voyage call.
+    // Unset ADD_VIDEO_SECRET rejects every upload.
+    const expected = process.env.ADD_VIDEO_SECRET;
+    if (!expected || args.secret !== expected) {
+      throw new ConvexError("Invalid upload key");
+    }
+
     if (
       !args.title ||
       !args.url ||
@@ -94,7 +117,15 @@ export const addVideo = action({
       !args.thumbnail ||
       !args.category
     ) {
-      throw new Error("Missing required fields");
+      throw new ConvexError("Missing required fields");
+    }
+
+    checkHttpsUrl(args.url, "Video URL");
+    const thumbnail = checkHttpsUrl(args.thumbnail, "Thumbnail URL");
+    if (!IMAGE_HOSTS.includes(thumbnail.hostname)) {
+      throw new ConvexError(
+        `Thumbnail must be hosted on: ${IMAGE_HOSTS.join(", ")}`
+      );
     }
 
     const embeddings = await embedd(args.title);

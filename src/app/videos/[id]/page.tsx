@@ -8,6 +8,7 @@ import VideoCard from "@/components/VideoCard";
 import { PlayIcon } from "lucide-react";
 import { use, useEffect, useState } from "react";
 interface Video {
+  _id: string;
   title: string;
   description: string;
   thumbnail: string;
@@ -131,17 +132,17 @@ const Page = ({ params }: { params: Promise<{ id: string }> }) => {
                 Loading related videos...
               </p>
             )}
-            {videos?.length > 0 &&
-              videos
-                .slice(1)
-                .map((video, index) => (
-                  <VideoCard
-                    key={index}
-                    title={video.title}
-                    description={video.description}
-                    thumbnail={video.thumbnail}
-                  />
-                ))}
+            {videos
+              // Results include the current video itself; hide it.
+              .filter((related) => related._id !== id)
+              .map((related) => (
+                <VideoCard
+                  key={related._id}
+                  title={related.title}
+                  description={related.description}
+                  thumbnail={related.thumbnail}
+                />
+              ))}
           </div>
         </div>
       </div>
