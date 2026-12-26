@@ -1,10 +1,10 @@
 "use client";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 import { useAction } from "convex/react";
 import React, { useState } from "react";
-import { api } from "../../../../convex/_generated/api";
-import { Header } from "../_components/Header";
+import { api } from "../../../convex/_generated/api";
+import { Header } from "@/components/Header";
 import { FaYoutube, FaImage, FaListAlt, FaUpload } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { toast, Toaster } from "react-hot-toast";

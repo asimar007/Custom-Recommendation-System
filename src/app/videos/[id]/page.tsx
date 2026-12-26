@@ -1,10 +1,10 @@
 "use client";
 
 import { useAction, useQuery } from "convex/react";
-import { api } from "../../../../../convex/_generated/api";
-import { Id } from "../../../../../convex/_generated/dataModel";
+import { api } from "../../../../convex/_generated/api";
+import { Id } from "../../../../convex/_generated/dataModel";
 import Image from "next/image";
-import VideoCard from "../../_components/video-card";
+import VideoCard from "@/components/VideoCard";
 import { PlayIcon } from "lucide-react";
 import { use, useEffect, useState } from "react";
 interface Video {
@@ -13,7 +13,7 @@ interface Video {
   thumbnail: string;
 }
 import BounceLoader from "react-spinners/BounceLoader";
-import { Header } from "../../_components/Header"; // Updated import
+import { Header } from "@/components/Header";
 
 const Page = ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = use(params);

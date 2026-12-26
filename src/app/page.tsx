@@ -4,9 +4,9 @@ import { useAction, useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import CircleLoader from "react-spinners/ClipLoader";
 import { useState } from "react";
-import { Header } from "./(main)/_components/Header";
-import { Hero } from "./(main)/_components/Hero";
-import { Footer } from "./(main)/_components/Footer";
+import { Header } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { Footer } from "@/components/Footer";
 
 interface Video {
   _id: string;
