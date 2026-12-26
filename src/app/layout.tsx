@@ -1,9 +1,26 @@
 import type { Metadata } from "next";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { ConvexClientProvider } from "@/components/providers/ConvexClientProvider";
+import { Footer } from "@/components/Footer";
+
+// Self-hosted at build time by next/font: no request to Google from visitors.
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
+});
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument-sans",
+});
 
 export const metadata: Metadata = {
-  title: "Next-Gen Recommendation System",
+  title: {
+    default: "RecSys — a video library you search by meaning",
+    template: "%s · RecSys",
+  },
   description:
     "A powerful and flexible recommendation engine designed to provide personalized suggestions based on user preferences and behavior.",
   openGraph: {
@@ -38,10 +55,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${newsreader.variable} ${instrumentSans.variable}`}>
       {/* Browser extensions (e.g. Grammarly) add attributes to <body> before hydration. */}
-      <body className="antialiased" suppressHydrationWarning>
-        <ConvexClientProvider>{children}</ConvexClientProvider>
+      <body className="min-h-screen flex flex-col" suppressHydrationWarning>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-2"
+        >
+          Skip to content
+        </a>
+        <ConvexClientProvider>
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </ConvexClientProvider>
       </body>
     </html>
   );

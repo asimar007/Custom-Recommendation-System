@@ -1,148 +1,46 @@
-"use client";
-
-import { useAction, useQuery } from "convex/react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { fetchQuery, preloadQuery, preloadedQueryResult } from "convex/nextjs";
 import { api } from "../../../../convex/_generated/api";
-import type { VideoSummary } from "../../../../convex/video";
-import Image from "next/image";
-import VideoCard, { PlayIcon } from "@/components/VideoCard";
-import { use, useEffect, useState } from "react";
-import BounceLoader from "react-spinners/BounceLoader";
-import { Header } from "@/components/Header";
+import { Masthead } from "@/components/Masthead";
+import { VideoArticle } from "@/components/VideoArticle";
+import { RelatedList } from "@/components/RelatedList";
+import { RelatedSkeleton } from "@/components/Skeleton";
 
-const Page = ({ params }: { params: Promise<{ id: string }> }) => {
-  const { id } = use(params);
-  const video = useQuery(api.video.getVideo, { id });
+type Params = Promise<{ id: string }>;
 
-  const [videos, setVideos] = useState<VideoSummary[]>([]);
-  const [expanded, setExpanded] = useState(false);
-  const [search, setSearch] = useState("");
-  // Remove unused state since searchResults is not being used anywhere
-  const [isSearching, setIsSearching] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { id } = await params;
+  const video = await fetchQuery(api.video.getVideo, { id });
+  if (!video) return { title: "Not found" };
+  return { title: video.title, description: video.description.slice(0, 160) };
+}
 
-  const vidSearch = useAction(api.video.similarVideos);
-
-  const handleSearch = async () => {
-    if (!search.trim()) {
-      setIsSearching(false);
-      setVideos([]);
-      return;
-    }
-    setIsSearching(true);
-    setIsLoading(true);
-    try {
-      const results = await vidSearch({ query: search });
-      setVideos(results);
-    } catch (error) {
-      console.error("Search error:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleClear = () => {
-    setSearch("");
-    setIsSearching(false);
-    setVideos([]);
-  };
-
-  useEffect(() => {
-    if (video) {
-      vidSearch({
-        query: video?.title as string,
-      }).then((res) => {
-        setVideos(res);
-      });
-    }
-  }, [video, vidSearch]);
-
-  if (video === undefined) {
-    return (
-      <div className="flex items-center justify-center h-screen bg-gray-900">
-        <BounceLoader color="#f9f1f1" size={60} />
-      </div>
-    );
-  }
-  if (video === null) {
-    return <div>Video not found</div>;
-  }
+export default async function VideoPage({ params }: { params: Params }) {
+  const { id } = await params;
+  const [preloaded, categories] = await Promise.all([
+    preloadQuery(api.video.getVideo, { id }),
+    fetchQuery(api.video.listCategories, {}),
+  ]);
+  // Bad or deleted id: real 404 status and the styled not-found page.
+  if (!preloadedQueryResult(preloaded)) notFound();
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white">
-      <Header
-        search={search}
-        isSearching={isSearching}
-        isLoading={isLoading}
-        onSearchChange={(value) => setSearch(value)}
-        onSearch={handleSearch}
-        onClear={handleClear}
-      />
-
-      {/* Page Content */}
-      <div className="pt-32 px-4 flex flex-col lg:flex-row gap-6">
-        {/* Left Side: Video Section */}
-        <div className="relative w-full lg:w-2/3 mb-6 lg:mb-0">
-          {/* Thumbnail Section */}
-          <div className="relative mb-4">
-            <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-              <PlayIcon className="w-12 h-12 text-white" />
-            </div>
-            <Image
-              src={video.thumbnail}
-              alt={video.title}
-              width={1280}
-              height={720}
-              className="rounded-lg"
-            />
-          </div>
-
-          {/* Video Title Section */}
-          <div className="mt-4">
-            <h1 className="text-3xl font-bold">{video.title}</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              {expanded || video.description.length <= 100
-                ? video.description
-                : `${video.description.slice(0, 100)}...`}
-              {video.description.length > 100 && (
-                <>
-                  {" "}
-                  <button
-                    className="text-blue-500 ml-1"
-                    onClick={() => setExpanded(!expanded)}
-                  >
-                    {expanded ? "Show Less" : "Read More"}
-                  </button>
-                </>
-              )}
-            </p>
-          </div>
-        </div>
-
-        {/* Right Side: Upcoming Video Section */}
-        <div className="lg:w-1/3">
-          <h2 className="text-xl font-bold mb-4">Upcoming Video</h2>
-          <div>
-            {videos === undefined && (
-              <p className="text-sm text-muted-foreground">
-                Loading related videos...
-              </p>
-            )}
-            {videos
-              // Results include the current video itself; hide it.
-              .filter((related) => related._id !== id)
-              .map((related) => (
-                <VideoCard
-                  key={related._id}
-                  title={related.title}
-                  description={related.description}
-                  thumbnail={related.thumbnail}
-                />
-              ))}
-          </div>
-        </div>
-      </div>
-    </div>
+    <>
+      <Masthead categories={categories} />
+      <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 grid gap-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <VideoArticle preloaded={preloaded} />
+        <aside aria-labelledby="related-heading">
+          <h2 id="related-heading" className="kicker border-t border-ink pt-3">
+            More like this
+          </h2>
+          {/* Streams in after the article: the page does not wait for the vector search. */}
+          <Suspense fallback={<RelatedSkeleton />}>
+            <RelatedList id={id} />
+          </Suspense>
+        </aside>
+      </main>
+    </>
   );
-};
-
-export default Page;
+}

@@ -1,60 +1,40 @@
 import { FaGithub, FaLinkedin, FaUser } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
-export const Footer = () => {
-  return (
-    <footer className="border-t border-gray-800 bg-black/20 backdrop-blur-xs">
-      <div className="max-w-7xl mx-auto px-6 py-8">
-        <div className="flex flex-col items-center justify-center space-y-4">
-          <div className="flex items-center space-x-6">
-            <a
-              href="https://github.com/asimar007/Custom-Recommendation-System"
-              aria-label="GitHub repository"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors"
-            >
-              <FaGithub size={18} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/asimar007/"
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors"
-            >
-              <FaLinkedin size={18} />
-            </a>
-            <a
-              href="https://x.com/asim_ar007"
-              aria-label="X (Twitter)"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors"
-            >
-              <FaXTwitter size={18} />
-            </a>
-            <a
-              href="https://asimsk.online/"
-              aria-label="Personal website"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-white transition-colors"
-            >
-              <FaUser size={18} />
-            </a>
-          </div>
+const LINKS = [
+  { href: "https://github.com/asimar007/Custom-Recommendation-System", label: "GitHub repository", Icon: FaGithub },
+  { href: "https://www.linkedin.com/in/asimar007/", label: "LinkedIn", Icon: FaLinkedin },
+  { href: "https://x.com/asim_ar007", label: "X (Twitter)", Icon: FaXTwitter },
+  { href: "https://asimsk.online/", label: "Personal website", Icon: FaUser },
+];
 
-          <div className="text-center space-y-2">
-            <p className="text-xs text-gray-500">
-              Built with AI for personalized content discovery
-            </p>
-            <p className="text-xs text-gray-600">
-              &copy; {new Date().getFullYear()} RecSys. All rights reserved.
-            </p>
-          </div>
-        </div>
+// Colophon: how the library is made, and where to find its maker.
+export const Footer = () => (
+  <footer className="mt-24 border-t border-ink">
+    <div className="mx-auto max-w-6xl px-5 sm:px-8 py-10 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+      <div>
+        <p className="font-serif text-2xl">RecSys</p>
+        <p className="mt-2 max-w-md text-sm text-muted">
+          Set in Newsreader and Instrument Sans. Search by meaning with Voyage AI
+          embeddings and Convex vector search; built with Next.js.
+        </p>
+        <p className="mt-4 kicker text-muted">© {new Date().getFullYear()} RecSys</p>
       </div>
-    </footer>
-  );
-};
+      <ul className="flex gap-5">
+        {LINKS.map(({ href, label, Icon }) => (
+          <li key={href}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="text-muted transition-colors hover:text-accent"
+            >
+              <Icon size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </footer>
+);

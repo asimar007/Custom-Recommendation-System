@@ -9,11 +9,14 @@ const schema = defineSchema({
     thumbnail: v.string(),
     category: v.string(),
     embeddings: v.array(v.float64()),
-  }).vectorIndex("by_search", {
-    vectorField: "embeddings",
-    dimensions: 1024,
-    filterFields: ["category"],
-  }),
+  })
+    // Paging one category, newest first (_creationTime is appended automatically).
+    .index("by_category", ["category"])
+    .vectorIndex("by_search", {
+      vectorField: "embeddings",
+      dimensions: 1024,
+      filterFields: ["category"],
+    }),
 });
 
 export default schema;

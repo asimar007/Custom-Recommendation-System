@@ -1,57 +1,44 @@
-import { Card } from "@/components/ui/Card";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import type { VideoSummary } from "../../convex/video";
 
-interface VideoCardProps {
-  title: string;
-  description: string;
-  thumbnail: string;
-}
-export default function VideoCard({
-  title,
-  description,
-  thumbnail,
-}: VideoCardProps) {
+// One story in the "Latest" grid: picture, category, headline, two-line excerpt.
+export function VideoCard({ video }: { video: VideoSummary }) {
   return (
-    <Card className="w-full max-w-md flex bg-slate-800 items-start gap-4 p-4 border-2 border-muted-foreground/30">
-      <Link
-        href="#"
-        className="shrink-0 relative block w-[120px] h-[90px] rounded-md overflow-hidden"
-        prefetch={false}
-      >
-        <Image
-          src={thumbnail}
-          alt="Video Thumbnail"
-          width={120}
-          height={90}
-          className="object-cover w-full h-full"
-          style={{ aspectRatio: "120/90", objectFit: "cover" }}
-        />
-        <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-          <PlayIcon className="w-8 h-8 text-white" />
+    <article className="group">
+      <Link href={`/videos/${video._id}`} className="block">
+        <div className="relative aspect-video overflow-hidden bg-paper-deep">
+          <Image
+            src={video.thumbnail}
+            alt={video.title}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
         </div>
+        <p className="kicker mt-4 text-accent">{video.category}</p>
+        <h3 className="mt-1.5 font-serif text-2xl leading-tight text-balance decoration-1 underline-offset-4 group-hover:underline">
+          {video.title}
+        </h3>
+        <p className="mt-2 text-sm text-muted line-clamp-2">{video.description}</p>
       </Link>
-      <div className="space-y-2">
-        <h3 className="text-lg font-medium line-clamp-2 text-white">{title}</h3>
-        <p className="text-muted/50 text-sm line-clamp-2">{description}</p>
-      </div>
-    </Card>
+    </article>
   );
 }
 
+// Play symbol used on the video page's picture.
 export function PlayIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}
       xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
+      aria-hidden="true"
     >
       <polygon points="6 3 20 12 6 21 6 3" />
     </svg>
