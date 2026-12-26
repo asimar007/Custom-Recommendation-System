@@ -6,7 +6,7 @@ import React, { useState } from "react";
 import { api } from "../../../convex/_generated/api";
 import { Header } from "@/components/Header";
 import { FaYoutube, FaImage, FaListAlt, FaUpload } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { toast, Toaster } from "react-hot-toast";
 import { useRouter } from "next/navigation";
 

@@ -15,7 +15,7 @@ export const fetchVideosData = internalQuery({
   handler: async (ctx, args) => {
     const results = [];
     for (const id of args.ids) {
-      const video = await ctx.db.get(id);
+      const video = await ctx.db.get("videos", id);
       if (video) results.push(video);
     }
     return results;
@@ -125,6 +125,6 @@ export const getVideo = query({
   args: { id: v.id("videos") },
   handler: async (ctx, args) => {
     if (!args.id) return null;
-    return await ctx.db.get(args.id);
+    return await ctx.db.get("videos", args.id);
   },
 });
